@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Демонстрационная витрина кондитерской: бенто-торты с надписью и десерты.">
+<meta name="robots" content="noindex"><meta name="color-scheme" content="light">
+<title>Ваниль и сахар · Демо кондитерской</title><link rel="stylesheet" href="style.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">К содержанию</a>
+<p class="notice">Демонстрация · заказы и оплата не отправляются</p>
+<header class="wrap header"><a class="brand" href="#main">ваниль <i>и</i> сахар<span>КОНДИТЕРСКАЯ · ДЕМО</span></a><nav aria-label="Разделы"><a href="#menu">Десерты</a><a href="#bento">Бенто</a></nav><button id="bag" class="bag" type="button" aria-haspopup="dialog">Корзина <span id="bag-count">0</span></button></header>
+<main id="main">
+<section class="hero" aria-labelledby="headline"><div class="wrap hero-grid">
+<div class="hero-copy"><p class="kicker"><span></span> БЕНТО НА ЗАКАЗ</p><h1 id="headline">Торт,<br> который<br> <em>говорит.</em></h1><p class="intro">Маленький бенто с твоей надписью. Для дня рождения, признания или просто хорошего дня.</p><a class="cta" href="#bento">Заказать бенто <span aria-hidden="true">↗</span></a><a class="sub-link" href="#menu">Посмотреть десерты</a></div>
+<figure class="hero-media"><video id="back-motion" muted loop playsinline preload="none" poster="img/raspberry.webp" aria-hidden="true"></video><img class="hero-photo" src="img/raspberry.webp" width="506" height="506" alt="Небольшой сливочный торт с малиной на светлой тарелке" fetchpriority="high"><p class="edition">01 / БЕНТО-КОЛЛЕКЦИЯ</p><button class="motion" type="button" id="motion" hidden aria-pressed="false">Пауза видео</button></figure>
+</div></section>
+<div class="wrap facts" aria-label="Как работает демо"><div><small>01</small> Собери корзину</div><div><small>02</small> Попробуй оформить заказ</div><div><small>03</small> Никакой оплаты</div></div>
+<section id="menu" class="catalog"><div class="wrap">
+<p class="kicker"><span></span> ВИТРИНА · ДЕМОМЕНЮ</p><h2>Пирожные и десерты</h2><p class="section-copy">Все позиции для примера. Наличие и окончательную цену подтверждает кондитерская.</p>
+<div id="filters" class="filters" aria-label="Фильтр десертов"><button aria-pressed="true" data-filter="all">Все десерты</button><button aria-pressed="false" data-filter="patisserie">Пирожные</button><button aria-pressed="false" data-filter="pastry">Выпечка</button></div>
+<div class="cards" id="cards"></div>
+<noscript><p>Чтобы проверить корзину и оформление в демо, включите JavaScript в браузере.</p></noscript>
+</div></section>
+<section class="wrap custom" id="bento"><div><p class="kicker"><span></span> ДЛЯ ТВОЕГО ПОВОДА</p><h2>Бенто с надписью</h2><p class="section-copy">Выбери вкус, дату и напиши, что должно быть на торте. 1 500 ₽ — условная цена для демо.</p><p class="note">Это тестовая форма. Не вводи имена, телефоны и другие реальные данные.</p></div>
+<form id="bento-form" class="form"><label>Желаемая дата<input data-key="date" type="date" required></label><label>Вкус<select data-key="taste" required><option value="">Выбрать вкус</option><option>Ваниль и малина</option><option>Шоколад</option><option>Фисташка</option><option>Помогите выбрать</option></select></label><label>Надпись на торте<input data-key="inscription" maxlength="70" placeholder="Например, «С днём рождения!»"></label><label>Комментарий <small>необязательно</small><textarea data-key="comment" rows="3" maxlength="300" placeholder="Цвет, декор или другая деталь"></textarea></label><button class="solid" type="submit">Оформить тестовую заявку</button></form></section>
+</main>
+<footer class="wrap footer"><a class="brand" href="#main">ваниль <i>и</i> сахар</a><p>Демо. Не является предложением о продаже.</p></footer>
+<p class="sr" id="announce" aria-live="polite"></p>
+<dialog id="cart" aria-labelledby="cart-title"><section class="sheet"><header class="sheet-heading"><h2 id="cart-title">Корзина</h2><button class="close" type="button" data-close="cart" aria-label="Закрыть корзину">×</button></header><div id="cart-lines"></div><div class="total"><span>Условная сумма</span><strong id="cart-total">0 ₽</strong></div><p class="note">Заказ тестовый, кондитерская его не получит.</p><button class="solid" id="checkout" type="button">Оформить тестовый заказ</button></section></dialog>
+<dialog id="done" aria-labelledby="done-title"><section class="sheet"><header class="sheet-heading"><h2 id="done-title">Готово!</h2><button class="close" type="button" data-close="done" aria-label="Закрыть подтверждение">×</button></header><p id="done-message"></p><p class="note">Это демо. Ничего не отправлено, оплата не взималась.</p><button class="solid" type="button" data-close="done">Вернуться к витрине</button></section></dialog>
+</body></html>
